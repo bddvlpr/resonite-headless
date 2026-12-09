@@ -25,7 +25,7 @@ RUN apt update && \
   dpkg -i packages-microsoft-prod.deb && \
   rm -rf packages-microsoft-prod.deb
 
-RUN apt update && apt install -y libfreetype6 dotnet-runtime-10.0
+RUN apt update && apt install -y libfreetype6 dotnet-runtime-11.0
 
 RUN mkdir -p Libraries rml_mods rml_libs rml_config
 

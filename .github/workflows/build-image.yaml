@@ -2,6 +2,11 @@ name: Build Headless Image
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - entrypoint.sh
 
 concurrency:
   group: build-headless-image
@@ -41,7 +46,7 @@ jobs:
 
   build:
     needs: prepare
-    if: needs.prepare.outputs.exists == 'false'
+    if: github.event_name == 'push' || needs.prepare.outputs.exists == 'false'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
