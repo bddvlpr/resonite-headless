@@ -45,15 +45,8 @@ ENTRYPOINT ["./entrypoint.sh"]
 
 FROM base-stage AS runtime-stage
 
-RUN curl -SsL "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks/releases/latest/download/HeadlessTweaks.dll" \
+RUN curl -SsL "https://github.com/bddvlpr/HeadlessTweaks/releases/latest/download/HeadlessTweaks.dll" \
   -o "rml_mods/HeadlessTweaks.dll"
-RUN curl -SsL "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks/releases/latest/download/Discord.Net.Core.dll" \
-  -o "rml_libs/Discord.Net.Core.dll"
-RUN curl -SsL "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks/releases/latest/download/Discord.Net.Rest.dll" \
-  -o "rml_libs/Discord.Net.Rest.dll"
-RUN curl -SsL "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks/releases/latest/download/Discord.Net.Webhook.dll" \
-  -o "rml_libs/Discord.Net.Webhook.dll"
-
 
 FROM base-stage AS runtime-agones-stage
 
